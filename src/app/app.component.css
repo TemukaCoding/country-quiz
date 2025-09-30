@@ -1,0 +1,80 @@
+/* Full-page background */
+body, html {
+  height: 100%;
+  margin: 0;
+  font-family: Arial, sans-serif;
+}
+
+.container {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  min-height: 100vh;
+  background-image: url('https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1950&q=80');
+  background-size: cover;
+  background-position: center;
+  color: white;
+  text-align: center;
+  padding: 20px;
+}
+
+/* Login / quiz / game over screens */
+.login-screen, .quiz-screen, .game-over {
+  background-color: rgba(0,0,0,0.6);
+  padding: 30px 40px;
+  border-radius: 15px;
+  width: 100%;
+  max-width: 500px;
+  box-shadow: 0 0 20px rgba(0,0,0,0.5);
+}
+
+/* Inputs and selects */
+input[type="text"], select {
+  width: 80%;
+  padding: 10px;
+  margin: 10px 0;
+  font-size: 16px;
+  border-radius: 5px;
+  border: none;
+}
+
+/* Buttons */
+button {
+  padding: 12px 20px;
+  margin: 10px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, background-color 0.2s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background-color: rgba(255,255,255,0.3);
+}
+
+/* Option buttons */
+.options button {
+  display: block;
+  width: 100%;
+  margin: 10px 0;
+}
+
+/* Question text */
+.question p {
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .login-screen, .quiz-screen, .game-over {
+    padding: 20px;
+  }
+
+  input[type="text"], select, button {
+    width: 100%;
+  }
+}
