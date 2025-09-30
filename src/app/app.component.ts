@@ -3,6 +3,11 @@ import { HttpClient } from '@angular/common/http';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 
+interface Country {
+  name: { common: string };
+  capital: string[];
+}
+
 @Component({
   selector: 'app-root',
   standalone: true,
@@ -11,14 +16,11 @@ import { FormsModule } from '@angular/forms';
   styleUrls: ['./app.component.css'],
 })
 export class AppComponent {
-  // Added for the spec/test file
-  title = 'country-quiz';
-
   nickname: string = '';
   loggedIn: boolean = false;
 
-  countries: string[] = [];
-  currentQuestion: string | null = null;
+  countries: Country[] = [];
+  currentQuestion: Country | null = null;
   options: string[] = [];
   score: number = 0;
   numQuestions: number = 10;
@@ -27,7 +29,6 @@ export class AppComponent {
 
   constructor(private http: HttpClient) {}
 
-  // Login before starting game
   login() {
     if (this.nickname.trim()) {
       this.loggedIn = true;
@@ -35,15 +36,13 @@ export class AppComponent {
     }
   }
 
-  // Load countries from API
   loadCountries() {
     this.http
-      .get<any[]>(
-        'https://restcountries.com/v3.1/independent?status=true&fields=name'
-      )
+      .get<Country[]>('https://restcountries.com/v3.1/independent?status=true&fields=name,capital')
       .subscribe({
         next: (data) => {
-          this.countries = data.map((c) => c.name.common);
+          // Filter out countries with no capital
+          this.countries = data.filter(c => c.capital && c.capital.length > 0);
           this.startGame();
         },
         error: (err) => console.error('Error loading countries:', err),
@@ -67,19 +66,22 @@ export class AppComponent {
     const randomIndex = Math.floor(Math.random() * this.countries.length);
     this.currentQuestion = this.countries[randomIndex];
 
-    const optionsSet = new Set<string>();
+    const optionsSet = new Set<Country>();
     optionsSet.add(this.currentQuestion);
     while (optionsSet.size < 4) {
       const idx = Math.floor(Math.random() * this.countries.length);
       optionsSet.add(this.countries[idx]);
     }
-    this.options = Array.from(optionsSet).sort(() => Math.random() - 0.5);
+
+    this.options = Array.from(optionsSet)
+      .map(c => c.name.common)
+      .sort(() => Math.random() - 0.5);
 
     this.questionCount++;
   }
 
   answer(option: string) {
-    if (option === this.currentQuestion) {
+    if (option === this.currentQuestion?.name.common) {
       this.score++;
     }
     this.nextQuestion();
